@@ -37,10 +37,10 @@ The local URLs are:
 When serving through code-server's port proxy, set `VITE_BASE_PATH` to the forwarded port path. For example, to use port 5175 in the remote terminal:
 
 ```bash
-VITE_BASE_PATH=/proxy/5175/ npm run dev -- --host 0.0.0.0 --port 5175 --strictPort
+VITE_BASE_PATH=/proxy/5175/ npm run dev -- --host 0.0.0.0 --port 5175 --strictPort --bypass-lock
 ```
 
-Open the forwarded port 5175 preview. If you choose a different port, use that same port in both `VITE_BASE_PATH` and the Vite command.
+Open the forwarded port 5175 from the Ports tab and use its normal preview URL ending in `/proxy/5175/`. Do not append the `VITE_BASE_PATH` a second time. If you choose a different port, use that same port in both `VITE_BASE_PATH` and the Vite command.
 
 ## Run the local Windows PostgreSQL setup
 
