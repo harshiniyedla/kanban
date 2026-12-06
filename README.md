@@ -32,6 +32,16 @@ The local URLs are:
 - Swagger UI: http://localhost:4000/api/docs
 - OpenAPI JSON: http://localhost:4000/api/openapi.json
 
+### Remote code-server preview
+
+When serving through code-server's port proxy, set `VITE_BASE_PATH` to the forwarded port path. For example, to use port 5175 in the remote terminal:
+
+```bash
+VITE_BASE_PATH=/proxy/5175/ npm run dev -- --host 0.0.0.0 --port 5175 --strictPort
+```
+
+Open the forwarded port 5175 preview. If you choose a different port, use that same port in both `VITE_BASE_PATH` and the Vite command.
+
 ## Run the local Windows PostgreSQL setup
 
 The local development setup uses PostgreSQL 17 on port `5433`, with its data kept outside the project under the current Windows user's local application data directory. The database and ignored `server/.env` have been initialized on this machine. Start PostgreSQL, generate Prisma Client, apply migrations, and launch the API and frontend with:

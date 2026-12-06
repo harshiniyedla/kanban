@@ -6,6 +6,8 @@ import Login from '../pages/Login.jsx'
 import Register from '../pages/Register.jsx'
 import NotFoundPage from '../pages/NotFoundPage'
 
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/'
+
 export const router = createBrowserRouter([
   {
     path: '/login',
@@ -80,4 +82,4 @@ export const router = createBrowserRouter([
       </ProtectedRoute>
     ),
   },
-])
+], { basename })
